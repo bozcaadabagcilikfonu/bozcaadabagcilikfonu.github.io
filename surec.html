@@ -4,337 +4,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Süreç · Bozcaada Bağcılık Fonu</title>
-<meta name="description" content="Fikirden çalıştaya, rapordan Koordinasyon Ekibi'ne: Bozcaada Bağcılık Fonu'nun yolculuğu.">
+<meta name="description" content="Bir sohbetle başlayan, bir çalıştayla ortak akla ve bir raporla yol haritasına dönüşen Bozcaada Bağcılık Fonu süreci ve Koordinasyon Ekibi.">
 <meta property="og:title" content="Süreç · Bozcaada Bağcılık Fonu">
-<meta property="og:description" content="Fikirden çalıştaya, rapordan Koordinasyon Ekibi'ne: Bozcaada Bağcılık Fonu'nun yolculuğu.">
+<meta property="og:description" content="Bir sohbetle başlayan, bir çalıştayla ortak akla ve bir raporla yol haritasına dönüşen Bozcaada Bağcılık Fonu süreci ve Koordinasyon Ekibi.">
 <meta property="og:type" content="website">
-<!-- TODO: gerçek bir fotoğraf yüklendiğinde og:image etiketi buraya eklenecek (LinkedIn paylaşımlarında görünen görsel) -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F1E5'/%3E%3Ccircle cx='16' cy='11' r='4.5' fill='%236B2534'/%3E%3Ccircle cx='10' cy='21' r='4.5' fill='%236B2534'/%3E%3Ccircle cx='22' cy='21' r='4.5' fill='%236B2534'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   BOZCAADA BAĞCILIK FONU — site stilleri
-   Tasarım değişkenleri (Ülker ile birlikte buradan değiştirilir)
-   ============================================================ */
-:root{
-  --paper:#F6F1E5;   /* zemin: rapor kâğıdı kremi */
-  --paper-2:#EFE8D6; /* koyu krem: kutular, placeholder */
-  --ink:#23201A;     /* metin: mürekkep */
-  --bordo:#6B2534;   /* vurgu: üzüm / bordo */
-  --leaf:#5B6A41;    /* ikincil: asma yaprağı yeşili */
-  --muted:#6F6758;   /* soluk metin */
-  --line:#D8CEB9;    /* ince çizgiler */
-  --maxw:1060px;
-  --display:"Archivo",system-ui,sans-serif;
-  --serif:"Source Serif 4",Georgia,serif;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--paper);color:var(--ink);
-  font-family:var(--serif);font-size:1.05rem;line-height:1.68;
-  -webkit-font-smoothing:antialiased;
-}
-img,svg{max-width:100%;display:block}
-a{color:var(--bordo)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--bordo);outline-offset:3px}
-::selection{background:var(--bordo);color:var(--paper)}
-
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
-.prose{max-width:66ch}
-.prose p+p{margin-top:1em}
-
-/* ---------- tipografi ---------- */
-h1,h2,h3,.wordmark{font-family:var(--display);text-transform:uppercase;line-height:1.02}
-h1{font-weight:900;font-stretch:112%;font-size:clamp(2.3rem,6vw,4rem);letter-spacing:.005em}
-h2{font-weight:800;font-stretch:108%;font-size:clamp(1.45rem,3vw,2.05rem);margin-bottom:.55em}
-h3{font-weight:700;font-size:1rem;letter-spacing:.04em}
-.lead{font-size:clamp(1.08rem,2vw,1.28rem);line-height:1.6;max-width:60ch}
-.eyebrow{
-  font-family:var(--display);font-weight:600;font-size:.76rem;
-  letter-spacing:.24em;text-transform:uppercase;color:var(--bordo);
-  margin-bottom:.9em;display:block;
-}
-.small{font-size:.9rem;color:var(--muted)}
-
-/* üç nokta — salkım imi */
-.tri{position:relative;padding-left:26px}
-.tri::before{
-  content:"";position:absolute;left:6px;top:.52em;
-  width:5px;height:5px;border-radius:50%;background:var(--bordo);
-  box-shadow:-5px 8px 0 var(--bordo),5px 8px 0 var(--bordo);
-}
-
-/* ---------- üst çubuk ---------- */
-header.top{border-bottom:1.5px solid var(--ink)}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:14px;flex-wrap:wrap;padding:16px 0;
-}
-.wordmark{font-weight:800;font-stretch:110%;font-size:.98rem;letter-spacing:.06em;color:var(--ink);text-decoration:none}
-.wordmark span{color:var(--bordo)}
-nav.main{display:flex;gap:4px 18px;flex-wrap:wrap}
-nav.main a{
-  font-family:var(--display);font-weight:600;font-size:.82rem;
-  letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);
-  padding:4px 0;border-bottom:2px solid transparent;
-}
-nav.main a:hover{color:var(--bordo)}
-nav.main a.active{border-bottom-color:var(--bordo);color:var(--bordo)}
-
-/* ---------- hero ---------- */
-.hero{padding:64px 0 56px;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
-.hero h1{margin:.35em 0 .4em}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.vine{color:var(--ink);justify-self:center}
-.vine .grape{color:var(--bordo)}
-.vine .leafy{color:var(--leaf)}
-@media (prefers-reduced-motion:no-preference){
-  .vine path,.vine circle{stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1.7s ease forwards}
-  .vine circle{stroke-dasharray:90;stroke-dashoffset:90}
-  .vine .d2{animation-delay:.35s}.vine .d3{animation-delay:.7s}
-  @keyframes draw{to{stroke-dashoffset:0}}
-}
-
-/* düğmeler */
-.btn{
-  display:inline-block;font-family:var(--display);font-weight:700;
-  font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
-  padding:13px 22px;border-radius:2px;text-decoration:none;
-  border:1.5px solid var(--ink);color:var(--ink);background:transparent;
-  transition:transform .12s ease,background .12s ease,color .12s ease;
-}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--bordo);border-color:var(--bordo);color:var(--paper)}
-.btn.primary:hover{background:#571d2a}
-.btn.onink{border-color:var(--paper);color:var(--paper)}
-.btn.onink:hover{background:var(--paper);color:var(--ink)}
-
-/* ---------- bölümler & ayraç ---------- */
-section{padding:56px 0}
-.divider{padding:6px 0;color:var(--leaf)}
-.divider svg{margin:0 auto;width:min(560px,80%)}
-.divider .dots{fill:var(--bordo)}
-
-/* istatistik şeridi */
-.stats{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:28px 0}
-.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px}
-.stat b{font-family:var(--display);font-weight:900;font-stretch:110%;font-size:clamp(1.7rem,3.4vw,2.5rem);display:block;line-height:1}
-.stat span{font-size:.88rem;color:var(--muted)}
-
-/* sac ayağı kartları */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:26px 30px;margin-top:34px}
-.card{border-top:2.5px solid var(--bordo);padding-top:14px}
-.card h3{margin-bottom:.45em}
-.card p{font-size:.94rem;color:var(--muted);line-height:1.55}
-
-/* iki sütun (BBLM) */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px}
-.box{background:var(--paper-2);border:1.5px solid var(--line);border-radius:2px;padding:26px 26px 28px}
-.box h3{color:var(--bordo);margin-bottom:.5em}
-.box p{font-size:.95rem}
-
-/* ilkeler ızgarası */
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 34px;margin-top:26px}
-.principles .tri{padding-top:2px;padding-bottom:2px;font-size:.97rem}
-.principles b{font-family:var(--display);font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
-
-/* koyu bant (rapor CTA) */
-.band{background:var(--ink);color:var(--paper);padding:58px 0}
-.band .eyebrow{color:var(--leaf)}
-.band h2{color:var(--paper)}
-.band p{color:#CFC8B8;max-width:62ch}
-.band .cta{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap}
-
-/* ---------- zaman çizelgesi ---------- */
-.timeline{margin-top:34px;border-left:1.5px solid var(--ink);padding-left:34px;max-width:70ch}
-.tnode{position:relative;padding-bottom:38px}
-.tnode:last-child{padding-bottom:4px}
-.tnode::before{
-  content:"";position:absolute;left:-40px;top:.4em;
-  width:9px;height:9px;border-radius:50%;background:var(--bordo);
-  box-shadow:0 0 0 4px var(--paper),0 0 0 5.5px var(--bordo);
-}
-.tnode .eyebrow{margin-bottom:.35em}
-.tnode h3{font-size:1.08rem;margin-bottom:.3em}
-.tnode p{font-size:.97rem;max-width:60ch}
-
-/* ekip */
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 30px;margin-top:30px}
-.member{border-top:1.5px solid var(--ink);padding-top:12px}
-.member b{font-family:var(--display);font-size:.92rem;letter-spacing:.03em;text-transform:uppercase;display:block}
-.member span{font-size:.88rem;color:var(--muted)}
-
-/* ---------- güncel ---------- */
-article.post{padding:44px 0;max-width:70ch}
-article.post+article.post{border-top:1.5px solid var(--line)}
-article.post h2{font-size:clamp(1.25rem,2.4vw,1.6rem)}
-article.post .prose{margin-top:14px}
-
-/* fotoğraf yer tutucu */
-.ph{
-  border:1.5px dashed var(--line);background:var(--paper-2);
-  aspect-ratio:16/9;display:grid;place-items:center;margin:30px 0;
-}
-.ph i{
-  font-style:normal;font-family:var(--display);font-weight:600;
-  font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
-  text-align:center;padding:0 16px;
-}
-
-/* rapor künyesi */
-.cite{border-left:3px solid var(--bordo);background:var(--paper-2);padding:16px 20px;font-size:.93rem;margin-top:26px;max-width:66ch}
-
-/* fotoğraflar */
-figure.photo{margin:30px 0}
-figure.photo img{width:100%;height:auto;border:1.5px solid var(--line)}
-figure.photo figcaption{font-family:var(--display);font-weight:600;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:10px}
-
-/* ---------- alt bilgi ---------- */
-footer.site{background:var(--ink);color:var(--paper);padding:52px 0 40px;margin-top:40px}
-footer.site .cols{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
-footer.site .wordmark{color:var(--paper)}
-footer.site nav{display:flex;gap:16px;flex-wrap:wrap}
-footer.site nav a{color:#CFC8B8;font-family:var(--display);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
-footer.site nav a:hover{color:var(--paper)}
-footer.site .fine{margin-top:30px;padding-top:20px;border-top:1px solid #4a463d;font-size:.84rem;color:#A79F8D;max-width:72ch}
-footer.site a.mail{color:var(--paper)}
-
-/* ---------- duyarlılık ---------- */
-@media (max-width:820px){
-  .hero .wrap{grid-template-columns:1fr}
-  .vine{order:-1;width:150px;justify-self:start}
-  .split{grid-template-columns:1fr}
-  section{padding:44px 0}
-  .hero{padding:44px 0 40px}
-}
-
-</style>
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://bozcaadabagcilikfonu.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5A9BD5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235A9BD5'/%3E%3Cpath d='M16 9V5.6' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M16 6.6c2.2-3.1 6.6-3.4 8.8-1.5-2.5 2.6-6.8 2.8-8.8 1.5z' fill='%2396BD6E'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9.6' cy='12.4' r='3.3'/%3E%3Ccircle cx='16' cy='12.4' r='3.3'/%3E%3Ccircle cx='22.4' cy='12.4' r='3.3'/%3E%3Ccircle cx='12.8' cy='18.5' r='3.3'/%3E%3Ccircle cx='19.2' cy='18.5' r='3.3'/%3E%3Ccircle cx='16' cy='24.6' r='3.3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap topbar">
-    <a class='wordmark' href='/'>Bozcaada <span>Bağcılık</span> Fonu</a>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.4 10V5.4" stroke="#207F47" stroke-width="1.8" stroke-linecap="round"/><path d="M16.4 6.6c2.3-3.3 7.1-3.7 9.6-1.6-2.7 2.8-7.4 3-9.6 1.6z" fill="#207F47"/><g fill="#5A275F"><circle cx="9.4" cy="13.6" r="3.5"/><circle cx="16.4" cy="13.6" r="3.5"/><circle cx="23.4" cy="13.6" r="3.5"/><circle cx="12.9" cy="20.2" r="3.5"/><circle cx="19.9" cy="20.2" r="3.5"/><circle cx="16.4" cy="26.8" r="3.5"/></g></svg><span>Bozcaada Bağcılık Fonu</span></a>
     <nav class="main" aria-label="Ana gezinme">
-      <a href='/'>Ana Sayfa</a>
-      <a class='active' href='/surec'>Süreç</a>
-      <a href='/rapor'>Rapor</a>
-      <a href='/guncel'>Güncel</a>
-      <a href="https://www.bozcaadabagciligi.com/" target="_blank" rel="noopener">Bozcaada Bağcılığı ↗</a>
-      <a href='/en'>EN</a>
+      <ul>
+        <li><a href="/">Ana Sayfa</a></li>
+        <li><a href="/surec" aria-current="page">Süreç</a></li>
+        <li><a href="/rapor">Rapor</a></li>
+        <li><a href="/guncel">Güncel</a></li>
+        <li><a href="https://www.bozcaadabagciligi.com/" target="_blank" rel="noopener">Bozcaada Bağcılığı ↗</a></li>
+        <li><a href="/en" lang="en">EN</a></li>
+      </ul>
     </nav>
   </div>
 </header>
-<main>
-
-<section class="hero" style="padding-bottom:20px">
-  <div class="wrap" style="display:block">
-    <span class="eyebrow">· Fikirden ekibe ·</span>
-    <h1>Süreç</h1>
-    <p class="lead">Bir sohbetle başladı; bir çalıştayla ortak akla, bir raporla yol haritasına, bugün bir ekibe dönüştü.</p>
+<main id="main">
+<section class="head band-pink with-art">
+  <div class="wrap">
+    <div class="text">
+      <div class="pills"><span class="pill">Fikirden ekibe</span></div>
+      <h1>Süreç</h1>
+      <p class="lead">Bir sohbetle başladı; bir çalıştayla ortak akla, bir raporla yol haritasına, bugün bir ekibe dönüştü.</p>
+    </div>
   </div>
+  <img class="edge-art" src="/img/cizim/atolye.webp" width="1000" height="1126" alt="">
 </section>
 
-<section style="padding-top:20px">
-  <div class="wrap">
-    <div class="timeline">
-      <div class="tnode">
-        <span class="eyebrow">· Mayıs 2025 ·</span>
+<section class="block">
+  <div class="wrap split top">
+    <ol class="timeline">
+      <li>
+        <span class="when">Mayıs 2025</span>
         <h3>Fikir</h3>
         <p>Alethina Impact'ten etki yatırımcısı ve yenilikçi finansman uzmanı Can Atacık ile 3dots, Bozcaada bağcılığının geleceği için yenilikçi bir finansman modelini konuşmak üzere bir araya geldi. Ortak karar: herhangi bir model tasarlamadan önce adayı yerinde ve birlikte anlamak. Bunun için Eylül'de geniş katılımlı bir çalıştay düzenlenecekti.</p>
-      </div>
-      <div class="tnode">
-        <span class="eyebrow">· Eylül 2025 · Çalıştay ·</span>
+      </li>
+      <li>
+        <span class="when">Eylül 2025 · Çalıştay</span>
         <h3>Bozcaada Bağcılık Fonu Çalıştayı</h3>
         <p>Bozcaada Caz Festivali sırasında; üreticiler, kültür yöneticileri, yerel yönetim temsilcileri, sivil toplum aktörleri, akademisyenler ve yatırımcılardan oluşan 46 katılımcı, adanın bağcılık geleceğini aynı masa etrafında değerlendirdi.</p>
-      </div>
-      <div class="tnode">
-        <span class="eyebrow">· Ocak 2026 · Yayın ·</span>
+      </li>
+      <li>
+        <span class="when">Ocak 2026 · Yayın</span>
         <h3>Strateji ve Hazırlık Raporu</h3>
-        <p>Masa başı araştırması, saha görüşmeleri ve çalıştay çıktıları tek çerçevede birleşti: beş stratejik sac ayağı, BBLM, erken dönem yönetişim önerisi ve 2025–2035 finansman yolculuğu. <a href='/rapor'>Rapor sayfası →</a></p>
-      </div>
-      <div class="tnode">
-        <span class="eyebrow">· Temmuz 2026 · Ekip ·</span>
+        <p>Masa başı araştırması, saha görüşmeleri ve çalıştay çıktıları tek çerçevede birleşti: beş stratejik sac ayağı, BBLM, erken dönem yönetişim önerisi ve 2025–2035 finansman yolculuğu. <a href="/rapor">Rapor sayfası →</a></p>
+      </li>
+      <li>
+        <span class="when">Temmuz 2026 · Ekip</span>
         <h3>Koordinasyon Ekibi kuruldu</h3>
         <p>Kooperatifi, belediyeyi, tasarımı, gastronomiyi ve 3dots'u aynı masada buluşturan Bağcılık Geçiş Koordinasyon Ekibi, Bozcaada'da ilk kez bir araya geldi.</p>
-      </div>
-      <div class="tnode">
-        <span class="eyebrow">· Sırada ·</span>
+      </li>
+      <li>
+        <span class="when">Sırada</span>
         <h3>İlk adımlar</h3>
         <p>İlk pilot projelerin seçimi, raporun adada ve ötesinde paylaşılması ve BBLM için ön keşif çalışmaları.</p>
-      </div>
-    </div>
-    <figure class="photo">
-      <img src="img/calistay-2025-09.jpg" alt="Eylül 2025'teki Bozcaada Bağcılık Fonu Çalıştayı'nda katılımcılar, bağların yanındaki çardakta" loading="lazy">
-      <figcaption>· Eylül 2025 Çalıştayı · Fotoğraf ve video: Deniz Ermiş ·</figcaption>
+      </li>
+    </ol>
+    <figure class="photo sticky">
+      <img src="/img/calistay-2025-09.jpg" width="1600" height="1069" loading="lazy" alt="Eylül 2025'teki Bozcaada Bağcılık Fonu Çalıştayı'nda katılımcılar, bağların yanındaki çardakta">
+      <figcaption>Eylül 2025 Çalıştayı · Fotoğraf ve video: Deniz Ermiş</figcaption>
     </figure>
   </div>
 </section>
 
-<div class="divider"><svg viewBox="0 0 600 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 14 C 50 4, 100 24, 150 14 S 250 4, 300 14 S 400 24, 450 14 S 550 4, 600 14"/><path d="M150 14 q 8 -14 20 -8 q -10 10 -20 8 Z"/><path d="M450 14 q -8 14 -20 8 q 10 -10 20 -8 Z"/><g class="dots" stroke="none"><circle cx="300" cy="7" r="3"/><circle cx="293" cy="16" r="3"/><circle cx="307" cy="16" r="3"/></g></svg></div>
-
-<section>
+<section class="block band-sand">
   <div class="wrap">
-    <span class="eyebrow">· Ekip ·</span>
+    <div class="pills"><span class="pill">Ekip</span></div>
     <h2>Bağcılık Geçiş Koordinasyon Ekibi</h2>
-    <p class="prose">Ekibin amacı mevcut kurumların yerine geçmek değil; süreci tutarlı, kapsayıcı ve adanın uzun vadeli vizyonuna bağlı biçimde ilerletmek. Orta vadede yönetişimin, adalıların birlikte şekillendireceği bir <em>Bağcılık Konseyi</em>'ne devredilmesi hedefleniyor.</p>
-    <div class="team">
-      <div class="member"><b>Ahmet Balcı</b><span>S.S. Bozcaada Bağcılık Kooperatifi</span></div>
-      <div class="member"><b>Günay Yurdakul</b><span>Bağcılık uzmanı · Bozcaada Belediyesi Meclis Üyesi</span></div>
-      <div class="member"><b>Ülker Aral</b><span>Aral Çiftliği, Girişimci &amp; Tasarımcı</span></div>
-      <div class="member"><b>Ada Koloğlu</b><span>In Vino Bozcaada, Girişimci &amp; Mimar</span></div>
-      <div class="member"><b>Çağıl Özdemir</b><span>3dots</span></div>
-      <div class="member"><b>Murat Sezgi</b><span>3dots</span></div>
-    </div>
+    <p class="measure">Ekibin amacı mevcut kurumların yerine geçmek değil; süreci tutarlı, kapsayıcı ve adanın uzun vadeli vizyonuna bağlı biçimde ilerletmek. Orta vadede yönetişimin, adalıların birlikte şekillendireceği bir <em>Bağcılık Konseyi</em>'ne devredilmesi hedefleniyor.</p>
+    <ul class="team">
+      <li><b>Ahmet Balcı</b><span>S.S. Bozcaada Bağcılık Kooperatifi</span></li>
+      <li><b>Günay Yurdakul</b><span>Bağcılık uzmanı · Bozcaada Belediyesi Meclis Üyesi</span></li>
+      <li><b>Ülker Aral</b><span>Aral Çiftliği, Girişimci &amp; Tasarımcı</span></li>
+      <li><b>Ada Koloğlu</b><span>In Vino Bozcaada, Girişimci &amp; Mimar</span></li>
+      <li><b>Çağıl Özdemir</b><span>3dots</span></li>
+      <li><b>Murat Sezgi</b><span>3dots</span></li>
+    </ul>
   </div>
 </section>
 
-<section style="padding-top:24px">
+<section class="block">
   <div class="wrap">
-    <span class="eyebrow">· İlkeler ·</span>
+    <div class="pills"><span class="pill">İlkeler</span></div>
     <h2>Nasıl çalışıyoruz</h2>
-    <div class="principles">
-      <p class="tri"><b>Net roller, ortak çaba</b> — üreticiler bağda, araştırmacılar analizde, ekip koordinasyonda.</p>
-      <p class="tri"><b>Şeffaflık</b> — kararlar, notlar ve ilerleme tüm paydaşların erişimine açık.</p>
-      <p class="tri"><b>Önce deneme, sonra ölçekleme</b> — her yaklaşım küçük bir pilotla başlar; işe yaradığı görüldüğünde büyür.</p>
-      <p class="tri"><b>Adaya uygun çözümler</b> — iyi örnekler kopyalanmaz; adanın toprağına, lojistiğine ve kültürüne uyarlanır.</p>
+    <div class="cards">
+      <div class="card"><h3>Net roller, ortak çaba</h3><p>Üreticiler bağda, araştırmacılar analizde, ekip koordinasyonda.</p></div>
+      <div class="card"><h3>Şeffaflık</h3><p>Kararlar, notlar ve ilerleme tüm paydaşların erişimine açık.</p></div>
+      <div class="card"><h3>Önce deneme, sonra ölçekleme</h3><p>Her yaklaşım küçük bir pilotla başlar; işe yaradığı görüldüğünde büyür.</p></div>
+      <div class="card"><h3>Adaya uygun çözümler</h3><p>İyi örnekler kopyalanmaz; adanın toprağına, lojistiğine ve kültürüne uyarlanır.</p></div>
     </div>
-  </div>
-</section>
-
-<section style="padding-top:10px">
-  <div class="wrap">
-    <p class="small prose">Süreç; ada kurumları, üreticiler ve araştırma ortaklarıyla birlikte yürütülüyor.</p>
+    <p class="small" style="margin-top:2.5rem">Süreç; ada kurumları, üreticiler ve araştırma ortaklarıyla birlikte yürütülüyor.</p>
     <!-- TODO: Bozcaada Belediyesi ve Kooperatif logoları, ilgili kurumlardan onay alındığında buraya eklenecek -->
   </div>
 </section>
-
 </main>
 <footer class="site">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <a class='wordmark' href='/'>Bozcaada <span style="color:var(--leaf)">Bağcılık</span> Fonu</a>
-        <p class="small" style="color:#A79F8D;margin-top:10px;max-width:32ch">Adanın bağcılık mirasını birlikte geleceğe taşımak için.</p>
-      </div>
-      <nav aria-label="Alt gezinme">
-        <a href='/'>Ana Sayfa</a>
-        <a href='/surec'>Süreç</a>
-        <a href='/rapor'>Rapor</a>
-        <a href='/guncel'>Güncel</a>
-        <a href='/en'>EN</a>
-      </nav>
-      <div>
-        <p class="small" style="color:#CFC8B8;margin-bottom:6px">İletişim</p>
-        <a class="mail" href="mailto:cagil@3dots.ooo">cagil@3dots.ooo</a>
-      </div>
+    <div>
+      <p class="name">Bozcaada Bağcılık Fonu</p>
+      <p class="small">Adanın bağcılık mirasını birlikte geleceğe taşımak için.</p>
     </div>
-    <p class="fine">Bozcaada Bağcılık Fonu; üreticileri, ada kurumlarını, araştırmacıları ve kültür aktörlerini bir araya getiren bir hazırlık ve tasarım süreci. Bu sitedeki içerikler, Eylül 2025 çalıştayına ve Ocak 2026&rsquo;da yayımlanan Strateji ve Hazırlık Raporu&rsquo;na dayanır. Süreç koordinasyonu: Bozcaada Bağcılık Fonu Koordinasyon Ekibi, <a href="https://www.3dots.ooo" style="color:#CFC8B8">3dots</a> &amp; Alethina Impact © 2026</p>
+    <nav aria-label="Sayfalar">
+      <p class="label">Sayfalar</p>
+      <ul>
+          <li><a href="/">Ana Sayfa</a></li>
+          <li><a href="/surec">Süreç</a></li>
+          <li><a href="/rapor">Rapor</a></li>
+          <li><a href="/guncel">Güncel</a></li>
+          <li><a href="/en" lang="en">English</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="label">İletişim</p>
+      <ul>
+        <li><a href="mailto:cagil@3dots.ooo">cagil@3dots.ooo</a></li>
+        <li><a href="/bbf-rapor.pdf" target="_blank" rel="noopener" data-rapor="tr:alt-bilgi">Raporu okuyun</a></li>
+      </ul>
+    </div>
+    <p class="fine">Bozcaada Bağcılık Fonu; üreticileri, ada kurumlarını, araştırmacıları ve kültür aktörlerini bir araya getiren bir hazırlık ve tasarım süreci. Bu sitedeki içerikler Eylül 2025 çalıştayına ve <em>Bozcaada Bağcılık Geçiş Stratejisi 2026–2036</em> raporuna dayanır. Süreç koordinasyonu: Bozcaada Bağcılık Fonu Koordinasyon Ekibi, <a href="https://www.3dots.ooo">3dots</a> &amp; Alethina Impact © 2026</p>
   </div>
 </footer>
+<dialog class="gate" id="rapor-dialog" aria-labelledby="rapor-dialog-title">
+  <div class="gate-inner" data-gate>
+    <button class="gate-close" type="button" data-close aria-label="Kapat">×</button>
+    <form class="rapor-form" novalidate>
+      <h2 id="rapor-dialog-title">Raporu okuyun</h2>
+      <p class="intro">E-posta adresinizi bırakın, <em>Bozcaada Bağcılık Geçiş Stratejisi 2026–2036</em> hemen açılsın.</p>
+      <label>E-posta<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <p class="error" role="alert">Lütfen geçerli bir e-posta adresi yazın.</p>
+      <label>Kurum <span class="opt">(isteğe bağlı)</span><input type="text" name="kurum" autocomplete="organization"></label>
+      <label class="check"><input type="checkbox" name="haber" value="Evet"> Fonun gelişmelerinden e-postayla haberdar olmak istiyorum.</label>
+      <input type="hidden" name="kaynak" value="">
+      <button class="btn solid" type="submit">Raporu açın <span aria-hidden="true">→</span></button>
+      <p class="note">Bilgilerinizi yalnızca Bozcaada Bağcılık Fonu çalışmaları hakkında sizinle iletişim kurmak için saklıyor, kimseyle paylaşmıyoruz. Silinmesini istediğinizde <a href="mailto:cagil@3dots.ooo">cagil@3dots.ooo</a> adresine yazmanız yeterli.</p>
+    </form>
+    <div class="gate-done">
+      <h2>Teşekkürler!</h2>
+      <p>Rapor hazır: tarayıcınızda okuyabilir ya da indirebilirsiniz.</p>
+      <div class="btns">
+        <a class="btn solid" href="/bbf-rapor.pdf" target="_blank" rel="noopener">Tarayıcıda okuyun</a>
+        <a class="btn" href="/bbf-rapor.pdf" download="Bozcaada-Bagcilik-Gecis-Stratejisi-2026-2036.pdf">PDF olarak indirin · 5 MB</a>
+      </div>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
