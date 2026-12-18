@@ -5,13 +5,14 @@
 (function () {
   'use strict';
 
-  // Google Form that stores the answers. Field ids come from the form's own page.
+  // Google Form "BBF rapor formu" (murat@3dots.ooo's Drive). Answers land in the
+  // Google Sheet "BBF rapor formu · yanıtlar". Field ids come from the form's own page.
   var FORM = {
-    action: 'https://docs.google.com/forms/d/e/FORM_ID/formResponse',
-    email: 'entry.EMAIL',
-    org: 'entry.ORG',
-    news: 'entry.NEWS',
-    source: 'entry.SOURCE'
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSe1B5CGg-0_Z7rUCxq381aK1pSvKZmD9nWlScA_iQS87vqN1w/formResponse',
+    email: 'entry.1585728601',   // E-posta
+    org: 'entry.1820934261',     // Kurum
+    news: 'entry.1256435370',    // Haber almak istiyor
+    source: 'entry.507072741'    // Kaynak: which button the visitor used
   };
   var KEY = 'bbf-rapor-form';
   // Until the form address is filled in above, report links open the PDF directly.
