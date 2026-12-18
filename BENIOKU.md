@@ -1,14 +1,12 @@
 # Bozcaada Bağcılık Fonu — Web Sitesi
 
-Statik bir sitedir: sunucu, veritabanı ya da bakım gerektirmez.
+Statik bir sitedir: sunucu, veritabanı ya da bakım gerektirmez. GitHub Pages üzerinde yayında: https://bozcaadabagcilikfonu.github.io
 
-## Güncelleme (site zaten yayında olduğu için)
-1. Netlify'a giriş yapın ve mevcut siteyi açın.
-2. **Deploys** sekmesine gidin ve yeni zip'i oraya sürükleyin. (İlk kullandığınız "drop" sayfası YENİ site oluşturur — güncellemeler her zaman Deploys sekmesinden yapılır.)
-3. Bir şey ters görünürse aynı sekmeden önceki sürüme tek tıkla dönebilirsiniz.
+## Güncelleme
+Değişikliği Claude'a söylemeniz yeterli: Claude dosyaları doğrudan bu depoda günceller, site bir-iki dakika içinde yenilenir. Her değişiklik GitHub'da kayıtlıdır; bir şey ters giderse önceki sürüme dönülebilir.
 
 ## Alan adı
-Netlify panelinden "Domain settings" ile bozcaadabagcilikfonu.com (ve .org) bağlanır. Raporun doğrudan bağlantısı: siteadresi/bbf-rapor.pdf
+Alan adı alındığında depoya bir CNAME dosyası eklenir ve alan adının DNS kayıtları GitHub Pages'e yönlendirilir. Raporun doğrudan bağlantısı: siteadresi/bbf-rapor.pdf
 
 ## Bekleyenler
 - **Ana sayfa fotoğrafı:** "Bozcaada bağları" yer tutucusu gerçek bir bağ manzarası bekliyor. Fotoğrafı Claude'a gönderin, yerleştirilmiş sürüm dakikalar içinde hazır.
@@ -31,3 +29,4 @@ Tüm renkler ve yazı tipleri her sayfanın başındaki `<style>` bloğunun en �
 - en.html — Fon verenler için İngilizce özet sayfa
 - bbf-rapor.pdf — Raporun kendisi
 - img/ — Fotoğraflar (sıkıştırılmış, konum verileri temizlenmiş)
+- CLAUDE.md — Claude için düzenleme kuralları
